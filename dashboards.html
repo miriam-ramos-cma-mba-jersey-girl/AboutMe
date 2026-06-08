@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboards — Miriam Ramos, CMA · MBA</title>
+<meta name="description" content="Interactive executive dashboards: KPI tiles, trends, segment mix, budget variance, and a cash-flow waterfall." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9a227'/%3E%3Ctext x='50%25' y='54%25' font-family='Georgia,serif' font-size='24' font-weight='800' fill='%230a1626' text-anchor='middle' dominant-baseline='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="dashboards">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">M</span><span class="brand__name">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span></a>
+    <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="model.html" data-nav="model">3-Statement Model</a></li>
+      <li><a href="heatmaps.html" data-nav="heatmaps">Heat Maps</a></li>
+      <li><a href="dashboards.html" data-nav="dashboards">Dashboards</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Garden State Provisions Co. · FY2024 Executive Pack</p>
+      <h2>The one-screen read for the corner office</h2>
+      <p class="lead">KPI tiles up top, the story below: growth, margins, where the revenue comes from, how we tracked to budget, and where the cash went. Everything here is computed from the same sample dataset behind the model.</p>
+    </div>
+
+    <div class="grid grid--4" id="dashKpis" style="margin-bottom:26px;"></div>
+
+    <div class="grid grid--2" style="margin-bottom:24px;">
+      <div class="chart-card">
+        <h3>Revenue &amp; EBITDA Trend</h3>
+        <div class="sub">FY2021A – FY2024A, $ in thousands</div>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Margin Profile</h3>
+        <div class="sub">Gross, EBITDA &amp; net margin over time</div>
+        <div class="chart-box"><canvas id="marginChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid grid--2" style="margin-bottom:24px;">
+      <div class="chart-card">
+        <h3>Revenue by Segment</h3>
+        <div class="sub">FY2024A mix, $ in thousands</div>
+        <div class="chart-box"><canvas id="segmentChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Monthly Revenue — Actual vs Budget</h3>
+        <div class="sub">FY2024, $ in thousands</div>
+        <div class="chart-box"><canvas id="varianceChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Cash-Flow Waterfall — FY2024A → FY2025E</h3>
+      <div class="sub">How beginning cash bridges to projected ending cash (Base case), $ in thousands</div>
+      <div class="chart-box chart-box--tall"><canvas id="waterfallChart"></canvas></div>
+    </div>
+
+    <div class="note-box" style="margin-top:28px;">
+      <b>Reading the pack:</b> revenue is compounding while margins hold and improve — a healthy combination. Segment mix shows concentration in specialty grocery, the budget-variance view flags a soft December, and the waterfall confirms operations are funding capex and dividends with cash to spare.
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="brand"><span class="brand__mark">M</span><span class="brand__name" style="color:#fff">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span></div>
+    <nav class="footer__links"><a href="index.html">Home</a><a href="model.html">3-Statement Model</a><a href="heatmaps.html">Heat Maps</a><a href="about.html">About &amp; Contact</a></nav>
+    <p class="fine">© <span id="year"></span> Miriam Ramos. Illustrative sample data for a fictional company (Garden State Provisions Co.).</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dashboards.js"></script>
+</body>
+</html>

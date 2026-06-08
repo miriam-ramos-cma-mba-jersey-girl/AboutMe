@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heat Maps — Miriam Ramos, CMA · MBA</title>
+<meta name="description" content="Weighted preference matrices, scenario sensitivity grids, and vendor scorecards — color-graded for fast decisions." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9a227'/%3E%3Ctext x='50%25' y='54%25' font-family='Georgia,serif' font-size='24' font-weight='800' fill='%230a1626' text-anchor='middle' dominant-baseline='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="heatmaps">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">M</span><span class="brand__name">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span></a>
+    <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="model.html" data-nav="model">3-Statement Model</a></li>
+      <li><a href="heatmaps.html" data-nav="heatmaps">Heat Maps</a></li>
+      <li><a href="dashboards.html" data-nav="dashboards">Dashboards</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Decision Support · Visual Prioritization</p>
+      <h2>Heat maps that rank the choices for you</h2>
+      <p class="lead">When everything competes for the same dollars, color does the arguing. These are the preference and sensitivity views I bring to capital-allocation and sourcing conversations — green is go, red is reconsider.</p>
+    </div>
+
+    <!-- 1. Weighted preference matrix -->
+    <div class="card" style="margin-bottom:34px;">
+      <h3>Capital Allocation — Weighted Preference Matrix</h3>
+      <p class="muted" style="margin-top:4px;">Each initiative is scored 1–5 against weighted criteria. The model computes a weighted total and ranks them. Risk and cash-intensity are scored so that <em>higher is better</em> (less risk, less cash).</p>
+      <div class="heat-wrap"><table class="heat heat-score" id="prioTable"></table></div>
+      <div class="legend">
+        <span>Weakest</span>
+        <div class="legend__scale" id="legend1"></div>
+        <span>Strongest</span>
+        <span style="margin-left:auto;"><span class="rank-pill">1</span> = top-ranked use of capital</span>
+      </div>
+    </div>
+
+    <!-- 2. Sensitivity grid (ties to the model) -->
+    <div class="card" style="margin-bottom:34px;">
+      <h3>Scenario Sensitivity — FY2027E EBITDA ($M)</h3>
+      <p class="muted" style="margin-top:4px;">Revenue growth (rows) × gross margin (columns), run through the same engine that powers the <a href="model.html">3-statement model</a>. The bordered cell is today's base case.</p>
+      <div class="heat-wrap"><table class="heat" id="sensTable"></table></div>
+      <div class="legend"><span>Lower EBITDA</span><div class="legend__scale" id="legend2"></div><span>Higher EBITDA</span></div>
+    </div>
+
+    <div class="grid grid--2">
+      <!-- 3. Vendor scorecard -->
+      <div class="card">
+        <h3>Supplier Scorecard</h3>
+        <p class="muted" style="margin-top:4px;">Sourcing partners scored 0–100 across six criteria, with a weighted overall.</p>
+        <div class="heat-wrap"><table class="heat" id="vendorTable"></table></div>
+        <div class="legend"><span>Poor</span><div class="legend__scale" id="legend3"></div><span>Excellent</span></div>
+      </div>
+
+      <!-- 4. KPI heat grid -->
+      <div class="card">
+        <h3>FY2024 KPI Heat Grid</h3>
+        <p class="muted" style="margin-top:4px;">Monthly performance vs. plan (1.00 = on target). Watch December soften.</p>
+        <div class="heat-wrap"><table class="heat" id="kpiTable"></table></div>
+        <div class="legend"><span>Below plan</span><div class="legend__scale" id="legend4"></div><span>Above plan</span></div>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:28px;">
+      <b>Why heat maps?</b> Executives don't read 40-row tables in a meeting — they read color. A good heat map encodes the analysis (weights, sensitivities, thresholds) and lets the eye find the answer in two seconds, while the numbers stay there for anyone who wants to audit the call.
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="brand"><span class="brand__mark">M</span><span class="brand__name" style="color:#fff">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span></div>
+    <nav class="footer__links"><a href="index.html">Home</a><a href="model.html">3-Statement Model</a><a href="dashboards.html">Dashboards</a><a href="about.html">About &amp; Contact</a></nav>
+    <p class="fine">© <span id="year"></span> Miriam Ramos. Illustrative sample data for a fictional company (Garden State Provisions Co.).</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/heatmaps.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3-Statement Model — Miriam Ramos, CMA · MBA</title>
+<meta name="description" content="A fully linked, driver-based three-statement financial model that re-solves live and always balances." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9a227'/%3E%3Ctext x='50%25' y='54%25' font-family='Georgia,serif' font-size='24' font-weight='800' fill='%230a1626' text-anchor='middle' dominant-baseline='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="model">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">M</span>
+      <span class="brand__name">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span>
+    </a>
+    <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="model.html" data-nav="model">3-Statement Model</a></li>
+      <li><a href="heatmaps.html" data-nav="heatmaps">Heat Maps</a></li>
+      <li><a href="dashboards.html" data-nav="dashboards">Dashboards</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Garden State Provisions Co. · Operating Model</p>
+      <h2>Three statements, one source of truth</h2>
+      <p class="lead">Drag the assumption sliders and watch the income statement, balance sheet, and cash flow re-solve together. Cash is the plug, retained earnings rolls forward, and the balance sheet ties out to the penny every single period.</p>
+    </div>
+
+    <div class="layout-split">
+      <!-- ---- Assumptions panel ---- -->
+      <aside class="panel" style="position:sticky;top:90px;">
+        <h3>Forecast Assumptions</h3>
+        <div class="scenario-tabs" id="scenarioTabs">
+          <button data-scenario="Bear">Bear</button>
+          <button data-scenario="Base" class="active">Base</button>
+          <button data-scenario="Bull">Bull</button>
+        </div>
+
+        <div class="slider">
+          <div class="slider__top"><span class="slider__label">Revenue growth</span><span class="slider__val" id="growthVal">8.0%</span></div>
+          <input type="range" id="growth" min="-5" max="25" step="0.5" value="8" />
+        </div>
+        <div class="slider">
+          <div class="slider__top"><span class="slider__label">Gross margin</span><span class="slider__val" id="gmVal">40.0%</span></div>
+          <input type="range" id="gm" min="30" max="50" step="0.5" value="40" />
+        </div>
+        <div class="slider">
+          <div class="slider__top"><span class="slider__label">SG&amp;A (% of revenue)</span><span class="slider__val" id="opexVal">25.0%</span></div>
+          <input type="range" id="opex" min="18" max="34" step="0.5" value="25" />
+        </div>
+
+        <div class="assumptions-static">
+          <ul>
+            <li><span>Tax rate</span> <b>25.0%</b></li>
+            <li><span>D&amp;A (% beg. PP&amp;E)</span> <b>11.0%</b></li>
+            <li><span>CapEx (% revenue)</span> <b>5.0%</b></li>
+            <li><span>Interest rate on debt</span> <b>8.0%</b></li>
+            <li><span>Dividend payout</span> <b>20.0%</b></li>
+            <li><span>DSO / DIO / DPO</span> <b>45 / 60 / 40</b></li>
+          </ul>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+          <div class="balance-flag" id="balanceFlag"><span class="tick">✓</span> Balance sheet ties out</div>
+          <p class="muted" style="font-size:.8rem;margin:8px 0 0;">A = L + E across all periods. <span class="unit-note">$ in thousands</span></p>
+        </div>
+      </aside>
+
+      <!-- ---- Statements ---- -->
+      <div>
+        <div class="grid grid--4" style="margin-bottom:26px;" id="modelKpis"></div>
+
+        <div class="chart-card" style="margin-bottom:26px;">
+          <h3>Revenue &amp; Net Income — Forecast</h3>
+          <div class="sub">Base year actual + 3-year projection, re-computed live</div>
+          <div class="chart-box"><canvas id="forecastChart"></canvas></div>
+        </div>
+
+        <h3 style="margin:6px 0 12px;">Income Statement</h3>
+        <div class="table-wrap" style="margin-bottom:30px;"><table class="fin" id="isTable"></table></div>
+
+        <h3 style="margin:6px 0 12px;">Balance Sheet</h3>
+        <div class="table-wrap" style="margin-bottom:30px;"><table class="fin" id="bsTable"></table></div>
+
+        <h3 style="margin:6px 0 12px;">Cash Flow Statement</h3>
+        <div class="table-wrap" style="margin-bottom:30px;"><table class="fin" id="cfTable"></table></div>
+
+        <h3 style="margin:6px 0 12px;">Key Ratios &amp; Credit Metrics</h3>
+        <div class="table-wrap"><table class="fin" id="ratioTable"></table></div>
+
+        <div class="note-box" style="margin-top:24px;">
+          <b>How it's wired:</b> Revenue grows off the prior year; COGS and SG&amp;A flex with the margin assumptions; D&amp;A and CapEx drive the PP&amp;E roll-forward; working capital moves with DSO/DIO/DPO; net income flows to retained earnings; and the cash-flow statement's ending cash becomes the balance-sheet cash line. Change any driver and every statement re-solves — still balanced.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="brand"><span class="brand__mark">M</span><span class="brand__name" style="color:#fff">Miriam Ramos<span>CMA &middot; MBA &middot; Jersey Girl</span></span></div>
+    <nav class="footer__links">
+      <a href="index.html">Home</a><a href="heatmaps.html">Heat Maps</a><a href="dashboards.html">Dashboards</a><a href="about.html">About &amp; Contact</a>
+    </nav>
+    <p class="fine">© <span id="year"></span> Miriam Ramos. Illustrative sample data for a fictional company (Garden State Provisions Co.).</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/model.js"></script>
+</body>
+</html>
