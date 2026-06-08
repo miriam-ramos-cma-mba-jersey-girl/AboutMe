@@ -196,23 +196,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Contact -->
-        <div class="card" style="margin-top:34px;">
-          <p class="eyebrow" style="margin-bottom:4px;">Get In Touch</p>
-          <h3 style="margin-bottom:6px;">Let's talk numbers.</h3>
-          <p class="muted">Have a model to build, a forecast to sanity-check, or a board deck due Friday? Drop a line.</p>
-          <form id="contactForm" onsubmit="return false;">
-            <div class="form-row" style="margin-bottom:14px;">
-              <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Your name" /></div>
-              <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@company.com" /></div>
-            </div>
-            <div class="field" style="margin-bottom:14px;"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" placeholder="What can I help you figure out?"></textarea></div>
-            <button class="btn btn--gold" id="sendBtn" type="submit">Send message →</button>
-            <span id="formNote" class="muted" style="margin-left:14px;font-size:.88rem;"></span>
-          </form>
-          <p class="muted" style="font-size:.82rem;margin:16px 0 0;">Or email directly: <a href="mailto:miriam@example.com">miriam@example.com</a> · <a href="https://www.linkedin.com/in/miriam-ramos-cma-mba-jersey-girl/">LinkedIn</a></p>
-        </div>
       </div>
     </div>
   </div>
@@ -227,18 +210,5 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
-<script>
-  (function () {
-    var form = document.getElementById("contactForm");
-    if (!form) return;
-    form.addEventListener("submit", function () {
-      var name = (document.getElementById("cName").value || "").trim();
-      var note = document.getElementById("formNote");
-      note.textContent = name ? ("Thanks, " + name + " — I'll be in touch! (Demo form — nothing was sent.)")
-                              : "Thanks — I'll be in touch! (Demo form — nothing was sent.)";
-      note.style.color = "var(--green)";
-    });
-  })();
-</script>
 </body>
 </html>
